@@ -1,0 +1,27 @@
+(
+echo # Python
+echo __pycache__/
+echo *.py[cod]
+echo.
+echo # Virtual environments
+echo .venv/
+echo venv/
+echo env/
+echo.
+echo # Jupyter
+echo .ipynb_checkpoints/
+echo.
+echo # Streamlit
+echo .streamlit/
+echo.
+echo # Trained models
+echo artifacts/*.pkl
+echo artifacts/*.joblib
+echo.
+echo # Uploaded datasets
+echo sample_data/*.csv
+echo.
+echo # OS
+echo .DS_Store
+echo Thumbs.db
+) > .gitignore
