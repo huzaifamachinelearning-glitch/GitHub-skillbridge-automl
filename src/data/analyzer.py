@@ -1,3 +1,5 @@
+import re
+
 import pandas as pd
 
 
@@ -41,10 +43,15 @@ def detect_column_types(df):
 
 def detect_high_cardinality_columns(df, threshold=0.5):
     """
-    Detect categorical columns with a high proportion of unique values.
+    Detect categorical columns with a high proportion
+    of unique values.
 
     A column is considered high-cardinality when:
-    unique values / total non-null values >= threshold.
+
+        unique values / non-null values >= threshold
+
+    This function only detects and reports.
+    It does not remove any columns.
     """
 
     high_cardinality_columns = []
@@ -61,10 +68,12 @@ def detect_high_cardinality_columns(df, threshold=0.5):
             continue
 
         unique_ratio = (
-            df[column].nunique(dropna=True) / non_null_count
+            df[column].nunique(dropna=True)
+            / non_null_count
         )
 
         if unique_ratio >= threshold:
+
             high_cardinality_columns.append(
                 {
                     "column": column,
@@ -85,31 +94,49 @@ def detect_id_like_columns(df):
     """
     Detect columns that appear to be identifiers.
 
-    This is only a detection mechanism.
+    Detection is based on:
+    1. Identifier-like column names.
+    2. High uniqueness.
+
+    This function only detects and reports.
     Columns are NOT removed here.
     """
 
     id_like_columns = []
 
+    identifier_names = {
+        "id",
+        "uuid",
+        "identifier",
+        "customer_id",
+        "user_id",
+        "employee_id",
+        "transaction_id",
+        "account_id",
+        "product_id",
+        "order_id",
+        "student_id",
+        "record_id",
+    }
+
     for column in df.columns:
 
         column_name = column.lower().strip()
 
-        name_indicators = [
-            "id",
-            "uuid",
-            "identifier",
-            "customer_id",
-            "user_id",
-            "employee_id",
-            "transaction_id",
-        ]
-
+        # Exact identifier names or names ending with
+        # "_id", "_uuid", or "_identifier".
         name_match = (
-            column_name in name_indicators
-            or column_name.endswith("_id")
-            or column_name.endswith("id")
+            column_name in identifier_names
+            or bool(
+                re.search(
+                    r"(^|_)(id|uuid|identifier)$",
+                    column_name
+                )
+            )
         )
+
+        if not name_match:
+            continue
 
         non_null_count = df[column].notna().sum()
 
@@ -121,9 +148,12 @@ def detect_id_like_columns(df):
             / non_null_count
         )
 
-        high_uniqueness = unique_ratio >= 0.95
+        # Lower threshold makes detection useful
+        # for small datasets too.
+        high_uniqueness = unique_ratio >= 0.80
 
-        if name_match and high_uniqueness:
+        if high_uniqueness:
+
             id_like_columns.append(
                 {
                     "column": column,
@@ -192,7 +222,9 @@ def get_dataset_info(df):
     constant_columns = [
         column
         for column in df.columns
-        if df[column].nunique(dropna=False) <= 1
+        if df[column].nunique(
+            dropna=False
+        ) <= 1
     ]
 
     total_missing_values = int(

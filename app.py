@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 from src.data.analyzer import load_dataset, get_dataset_info
+from src.data.cleaner import clean_dataset
 
 
 # ---------------------------------------------------------
@@ -232,6 +233,109 @@ else:
             st.success(
                 "No obvious ID-like columns detected."
             )
+        
+        st.divider()
+        
+        # -------------------------------------------------
+        # Target Selection (Section 4)
+        # -------------------------------------------------
+        
+        st.header("4. Target Selection")
+        
+        target_column = st.selectbox(
+            "Select the target column",
+            options=df.columns.tolist(),
+            help="Choose the column you want the model to predict."
+        )
+        
+        st.info(
+            f"Selected target: **{target_column}**"
+        )
+        
+        st.divider()
+        
+        # -------------------------------------------------
+        # Automatic Data Cleaning (Section 5)
+        # -------------------------------------------------
+        
+        st.header("5. Automatic Data Cleaning")
+        
+        st.write(
+            "The system will automatically remove duplicate rows, "
+            "empty columns, constant columns, missing target rows, "
+            "and clearly identified ID-like columns."
+        )
+        
+        if st.button("Clean Dataset", type="primary"):
+            try:
+                cleaned_df, cleaning_report = clean_dataset(
+                    df,
+                    target_column=target_column,
+                    id_like_columns=dataset_info["id_like_columns"]
+                )
+                st.success("Dataset cleaning completed successfully.")
+                
+                st.subheader("Cleaning Report")
+                col1, col2, col3, col4 = st.columns(4)
+                
+                with col1:
+                    st.metric(
+                        "Original Rows",
+                        cleaning_report["original_rows"]
+                    )
+                
+                with col2:
+                    st.metric(
+                        "Final Rows",
+                        cleaning_report["final_rows"]
+                    )
+                
+                with col3:
+                    st.metric(
+                        "Original Columns",
+                        cleaning_report["original_columns"]
+                    )
+                
+                with col4:
+                    st.metric(
+                        "Final Columns",
+                        cleaning_report["final_columns"]
+                    )
+                
+                st.subheader("Rows Removed")
+                st.write(
+                    f"Duplicate rows removed: "
+                    f"{cleaning_report['duplicate_rows_removed']}"
+                )
+                st.write(
+                    f"Missing target rows removed: "
+                    f"{cleaning_report['missing_target_rows_removed']}"
+                )
+                
+                st.subheader("Columns Removed")
+                st.write(
+                    f"Empty columns: "
+                    f"{cleaning_report['empty_columns_removed']}"
+                )
+                st.write(
+                    f"Constant columns: "
+                    f"{cleaning_report['constant_columns_removed']}"
+                )
+                st.write(
+                    f"ID-like columns: "
+                    f"{cleaning_report['id_like_columns_removed']}"
+                )
+                
+                st.subheader("Cleaned Dataset Preview")
+                st.dataframe(
+                    cleaned_df.head(10),
+                    use_container_width=True
+                )
+            
+            except Exception as e:
+                st.error(
+                    f"Data cleaning failed: {e}"
+                )
     
     except Exception as e:
         st.error(
