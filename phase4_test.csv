@@ -1,0 +1,7 @@
+Age,Salary,Department,Constant,Empty,Employee_ID,Target
+22.0,25000.0,IT,YES,,E001,Yes
+25.0,30000.0,HR,YES,,E002,No
+,35000.0,IT,YES,,E003,Yes
+30.0,,Finance,YES,,E004,
+25.0,30000.0,HR,YES,,E005,No
+25.0,30000.0,HR,YES,,E005,No
