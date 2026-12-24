@@ -1,5 +1,8 @@
 import pandas as pd
-
+from src.modeling.evaluator import (
+    evaluate_models,
+    evaluate_model,
+)
 
 def detect_problem_type(
     target

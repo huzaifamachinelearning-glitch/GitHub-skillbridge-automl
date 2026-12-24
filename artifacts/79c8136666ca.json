@@ -1,0 +1,42 @@
+{
+  "model_id": "79c8136666ca",
+  "target_column": "Budget_Thousand_INR",
+  "problem_type": "regression",
+  "best_model": "Linear Regression",
+  "best_metric": "r2",
+  "best_score": 0.520802794180375,
+  "feature_columns": [
+    "Month",
+    "Place_Type",
+    "Climate",
+    "Trip_Duration_Days",
+    "Companions",
+    "Interest"
+  ],
+  "numeric_columns": [
+    "Trip_Duration_Days"
+  ],
+  "categorical_columns": [
+    "Month",
+    "Place_Type",
+    "Climate",
+    "Companions",
+    "Interest"
+  ],
+  "cleaning_report": {
+    "original_rows": 10000,
+    "final_rows": 9989,
+    "rows_removed": 11,
+    "original_columns": 7,
+    "final_columns": 7,
+    "columns_removed": 0,
+    "duplicate_rows_removed": 11,
+    "empty_columns_removed": [],
+    "constant_columns_removed": [],
+    "missing_target_rows_removed": 0,
+    "id_like_columns_removed": []
+  },
+  "rows_used": 9989,
+  "training_rows": 7991,
+  "testing_rows": 1998
+}

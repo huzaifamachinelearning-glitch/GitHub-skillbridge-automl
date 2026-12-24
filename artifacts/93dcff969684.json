@@ -1,0 +1,45 @@
+{
+  "model_id": "93dcff969684",
+  "target_column": "rating",
+  "problem_type": "regression",
+  "best_model": "Linear Regression",
+  "best_metric": "r2",
+  "best_score": 0.04301714553178326,
+  "feature_columns": [
+    "partner",
+    "course",
+    "skills",
+    "reviewcount",
+    "level",
+    "certificatetype",
+    "duration",
+    "crediteligibility"
+  ],
+  "numeric_columns": [],
+  "categorical_columns": [
+    "partner",
+    "course",
+    "skills",
+    "reviewcount",
+    "level",
+    "certificatetype",
+    "duration",
+    "crediteligibility"
+  ],
+  "cleaning_report": {
+    "original_rows": 1139,
+    "final_rows": 993,
+    "rows_removed": 146,
+    "original_columns": 9,
+    "final_columns": 9,
+    "columns_removed": 0,
+    "duplicate_rows_removed": 10,
+    "empty_columns_removed": [],
+    "constant_columns_removed": [],
+    "missing_target_rows_removed": 136,
+    "id_like_columns_removed": []
+  },
+  "rows_used": 993,
+  "training_rows": 794,
+  "testing_rows": 199
+}

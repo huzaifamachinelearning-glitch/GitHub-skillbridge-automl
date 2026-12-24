@@ -1,0 +1,82 @@
+Folder PATH listing
+Volume serial number is 14C2-DC39
+C:.
+|   .gitignore
+|   app.py
+|   complete_structure.txt
+|   folder strucure.py
+|   inspect_ml.py
+|   inspect_project.py
+|   phase4_test.csv
+|   project_inspection.txt
+|   project_structure.txt
+|   requirements.txt
+|   
++---backend
+|   |   Dockerfile
+|   |   requirements.txt
+|   |   
+|   \---app
+|       |   main.py
+|       |   __init__.py
+|       |   
+|       +---api
+|       |   |   dataset.py
+|       |   |   
+|       |   \---__pycache__
+|       |           dataset.cpython-312.pyc
+|       |           
+|       +---ml
+|       |   \---preprocessing
+|       +---services
+|       |   |   analysis_service.py
+|       |   |   
+|       |   \---__pycache__
+|       |           analysis_service.cpython-312.pyc
+|       |           
+|       \---__pycache__
+|               main.cpython-312.pyc
+|               __init__.cpython-312.pyc
+|               
++---src
+|   +---data
+|   |   |   analyzer.py
+|   |   |   cleaner.py
+|   |   |   
+|   |   \---__pycache__
+|   |           analyzer.cpython-312.pyc
+|   |           cleaner.cpython-312.pyc
+|   |           
+|   +---modeling
+|   |   |   evaluator.py
+|   |   |   models.py
+|   |   |   problem_detector.py
+|   |   |   selector.py
+|   |   |   trainer.py
+|   |   |   tuner.py
+|   |   |   
+|   |   \---__pycache__
+|   |           evaluator.cpython-312.pyc
+|   |           models.cpython-312.pyc
+|   |           problem_detector.cpython-312.pyc
+|   |           selector.cpython-312.pyc
+|   |           trainer.cpython-312.pyc
+|   |           tuner.cpython-312.pyc
+|   |           
+|   +---preprocessing
+|   |   |   preprocessor.py
+|   |   |   __init__.py
+|   |   |   
+|   |   \---__pycache__
+|   |           preprocessor.cpython-312.pyc
+|   |           __init__.cpython-312.pyc
+|   |           
+|   \---utils
+|       |   helpers.py
+|       |   
+|       \---__pycache__
+|               helpers.cpython-312.pyc
+|               
+\---__pycache__
+        app.cpython-312.pyc
+        

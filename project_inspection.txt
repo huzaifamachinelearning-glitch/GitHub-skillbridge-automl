@@ -1,0 +1,61 @@
+
+### src\data\analyzer.py
+FUNCTION: load_dataset(uploaded_file)
+FUNCTION: detect_column_types(df)
+FUNCTION: detect_high_cardinality_columns(df, threshold)
+FUNCTION: detect_id_like_columns(df)
+FUNCTION: get_missing_value_info(df)
+FUNCTION: get_dataset_info(df)
+
+### src\data\cleaner.py
+FUNCTION: remove_duplicate_rows(df)
+FUNCTION: remove_empty_columns(df, target_column)
+FUNCTION: remove_constant_columns(df, target_column)
+FUNCTION: remove_missing_target_rows(df, target_column)
+FUNCTION: remove_id_like_columns(df, id_like_columns, target_column)
+FUNCTION: clean_dataset(df, target_column, id_like_columns)
+
+### src\modeling\evaluator.py
+FUNCTION: evaluate_classification(model, X_test, y_test)
+FUNCTION: evaluate_regression(model, X_test, y_test)
+FUNCTION: evaluate_model(model, problem_type, X_test, y_test)
+FUNCTION: evaluate_models(trained_models, problem_type, X_test, y_test)
+
+### src\modeling\models.py
+FUNCTION: get_models(problem_type)
+
+### src\modeling\problem_detector.py
+FUNCTION: detect_problem_type(target)
+
+### src\modeling\selector.py
+FUNCTION: select_best_model(trained_models, evaluation_results, problem_type)
+
+### src\modeling\trainer.py
+FUNCTION: build_model_pipeline(preprocessor, model)
+FUNCTION: train_models(models, preprocessor, X_train, y_train)
+
+### src\modeling\tuner.py
+FUNCTION: get_parameter_distributions(model_name, problem_type)
+FUNCTION: tune_model(model, model_name, problem_type, X_train, y_train)
+
+### src\preprocessing\preprocessor.py
+FUNCTION: build_preprocessor(numeric_columns, categorical_columns)
+
+### src\preprocessing\__init__.py
+
+### src\utils\helpers.py
+FUNCTION: ensure_directory(path)
+FUNCTION: save_model(model, path)
+FUNCTION: load_model(path)
+FUNCTION: format_metric(value, decimals)
+
+### backend\app\main.py
+FUNCTION: health_check()
+
+### backend\app\__init__.py
+
+### backend\app\api\dataset.py
+FUNCTION: analyze_dataset(file)
+
+### backend\app\services\analysis_service.py
+FUNCTION: analyze_csv(file_bytes)
